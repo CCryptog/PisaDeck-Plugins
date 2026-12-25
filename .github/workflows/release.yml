@@ -4,14 +4,28 @@ on:
     branches: [main]
     tags: ["v*"]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing vX.Y.Z tag to rebuild and publish
+        type: string
+        required: true
 permissions:
   contents: read
 jobs:
   package:
     runs-on: windows-latest
     steps:
+      - name: Validate release tag
+        if: github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
+        shell: pwsh
+        env:
+          TAG: ${{ inputs.release_tag || github.ref_name }}
+        run: |
+          if ($env:TAG -cnotmatch '^v[0-9]+\.[0-9]+\.[0-9]+$') { throw 'Invalid release tag' }
       - uses: actions/checkout@v4
         with:
+          ref: ${{ inputs.release_tag && format('refs/tags/{0}', inputs.release_tag) || github.sha }}
           submodules: recursive
       - uses: actions/setup-dotnet@v4
         with:
@@ -26,7 +40,7 @@ jobs:
           if-no-files-found: error
   publish:
     needs: package
-    if: github.event_name == 'push' && github.ref_type == 'tag'
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref_type == 'tag')
     runs-on: windows-latest
     permissions:
       contents: write
@@ -38,7 +52,9 @@ jobs:
       - name: Release verified ZIP
         shell: pwsh
         env:
+          TAG: ${{ inputs.release_tag || github.ref_name }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          $files = (Get-ChildItem dist/*.zip -File).FullName
-          gh release create $env:GITHUB_REF_NAME @files --repo $env:GITHUB_REPOSITORY --verify-tag --title "PisaDeck Plugins $env:GITHUB_REF_NAME" --notes "官方 DLL 插件 · 包含最后一张高亮。适用于契约 v1。"
+          $files = @(Get-ChildItem dist/*.zip -File | ForEach-Object { $_.FullName })
+          if ($files.Count -eq 0) { throw 'No release packages' }
+          gh release create $env:TAG @files --repo $env:GITHUB_REPOSITORY --verify-tag --title "PisaDeck Plugins $env:TAG" --notes "官方 DLL 插件 · 包含最后一张高亮。适用于契约 v1。"
