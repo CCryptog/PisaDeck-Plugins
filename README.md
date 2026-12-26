@@ -5,6 +5,7 @@
 | 插件 | 功能 | 契约 |
 | --- | --- | --- |
 | [CeaselessCost](plugins/CeaselessCost) | 在我方浮窗顶部显示无界空宇当前费用 | v2，适配重新编号后的 PisaDeck v0.1.0 |
+| [Zephrys](plugins/Zephrys) | 悬停手牌中的了不起的杰弗里斯，查看三张预测牌 | v2，PisaDeck v0.1.0 |
 
 ## 安装
 
@@ -14,7 +15,7 @@
 
 安装 .NET 10 SDK 和 PowerShell 7。使用 `git clone --recurse-submodules https://github.com/CCryptog/PisaDeck-Plugins.git`。普通克隆需要先运行 `git submodule update --init --recursive`。
 
-在仓库根运行 `./tools/package.ps1`，脚本构建项目并验证清单、空牌库和计数边界，输出 dist 下的 ZIP。可在客户端的开发者模式中选择 `plugins/CeaselessCost/bin/Release/net10.0` 进行调试。
+在仓库根运行 `./tools/package.ps1`，脚本构建项目并验证清单、计数边界、出牌模拟、预测与悬浮区域，输出 dist 下的 ZIP。可在客户端的开发者模式中选择 `plugins/CeaselessCost/bin/Release/net10.0` 进行调试。
 
 ## 社区贡献
 

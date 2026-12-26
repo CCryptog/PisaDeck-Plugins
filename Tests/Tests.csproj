@@ -1,12 +1,15 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
     <OutputType>Exe</OutputType>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../vendor/PisaDeck-SDK/Plugin.Abstractions/Plugin.Abstractions.csproj" />
     <ProjectReference Include="../plugins/CeaselessCost/CeaselessCost.csproj" />
+    <ProjectReference Include="../plugins/Zephrys/Zephrys.csproj" />
     <None Include="../plugins/CeaselessCost/plugin.json" Link="CeaselessCost.json" CopyToOutputDirectory="PreserveNewest"/>
+    <None Include="../plugins/Zephrys/plugin.json" Link="Zephrys.json" CopyToOutputDirectory="PreserveNewest"/>
   </ItemGroup>
 </Project>

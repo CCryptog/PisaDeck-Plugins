@@ -1,0 +1,9 @@
+{
+  "id":"pisa.zephrys",
+  "name":"杰弗里斯许愿预测",
+  "version":"1.1.0",
+  "author":"pisa",
+  "contractVersion":2,
+  "assembly":"Zephrys.dll",
+  "entryType":"Zephrys.Tracker"
+}

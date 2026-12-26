@@ -1,3 +1,4 @@
+using System.IO;
 using PisaDeck.Plugin;
 using System.Text.Json;
 
@@ -25,3 +26,6 @@ if(ceaseless.GetProperty("entryType").GetString()!=tracker.GetType().FullName ||
     ceaseless.GetProperty("contractVersion").GetInt32()!=2)
     throw new Exception("CeaselessCost manifest mismatch");
 Console.WriteLine("CeaselessCost passed");
+
+ZephrysChecks.Run();
+if (args is [var logs]) ZephrysChecks.Replay(logs);
