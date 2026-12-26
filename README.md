@@ -4,17 +4,17 @@
 
 | 插件 | 功能 | 契约 |
 | --- | --- | --- |
-| [CardHighlight](plugins/CardHighlight) | 高亮我方牌库里仅剩一张的已知卡牌 | v1 |
+| [CeaselessCost](plugins/CeaselessCost) | 在我方浮窗顶部显示无界空宇当前费用 | v2，适配重新编号后的 PisaDeck v0.1.0 |
 
 ## 安装
 
-新版客户端从这里的最新正式发布获取可下载插件。使用 v0.2.0 时可从发布页手动下载 ZIP，在客户端「插件设置 → 打开插件目录」新建独立文件夹并解压。清单和入口 DLL 放在同一层。确认来源可信后启用并重启，插件代码具有本机用户权限。
+在 PisaDeck v0.1.0 的「插件设置 → 发现插件」中下载，或在「从 ZIP 安装」中选择发布页下载的 ZIP。确认来源可信后启用并重启，插件代码具有本机用户权限。早期 v0.2.0 客户端仅支持契约 v1，需要先安装重新编号的客户端。
 
 ## 开发与验收
 
 安装 .NET 10 SDK 和 PowerShell 7。使用 `git clone --recurse-submodules https://github.com/CCryptog/PisaDeck-Plugins.git`。普通克隆需要先运行 `git submodule update --init --recursive`。
 
-在仓库根运行 `./tools/package.ps1`，脚本构建项目并验证清单、空牌库和计数边界，输出 dist 下的 ZIP。可在客户端的开发者模式中选择 `plugins/CardHighlight/bin/Release/net10.0` 进行调试。
+在仓库根运行 `./tools/package.ps1`，脚本构建项目并验证清单、空牌库和计数边界，输出 dist 下的 ZIP。可在客户端的开发者模式中选择 `plugins/CeaselessCost/bin/Release/net10.0` 进行调试。
 
 ## 社区贡献
 

@@ -36,7 +36,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: package
-          path: dist/*.zip
+          path: dist/PisaDeck.Plugin.CeaselessCost.zip
           if-no-files-found: error
   publish:
     needs: package
@@ -57,4 +57,4 @@ jobs:
         run: |
           $files = @(Get-ChildItem dist/*.zip -File | ForEach-Object { $_.FullName })
           if ($files.Count -eq 0) { throw 'No release packages' }
-          gh release create $env:TAG @files --repo $env:GITHUB_REPOSITORY --verify-tag --title "PisaDeck Plugins $env:TAG" --notes "官方 DLL 插件 · 包含最后一张高亮。适用于契约 v1。"
+          gh release create $env:TAG @files --repo $env:GITHUB_REPOSITORY --verify-tag --title "PisaDeck Plugins $env:TAG" --latest --notes "无界空宇费用插件，适配重新编号后的 PisaDeck v0.1.0 和契约 v2。可从客户端的插件设置下载，或手动导入此 ZIP。"

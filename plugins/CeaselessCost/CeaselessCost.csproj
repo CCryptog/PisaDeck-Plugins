@@ -6,6 +6,8 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../vendor/PisaDeck-SDK/Plugin.Abstractions/Plugin.Abstractions.csproj" Private="false" />
-    <None Update="plugin.json" CopyToOutputDirectory="PreserveNewest"/>
   </ItemGroup>
+  <Target Name="CopyManifest" AfterTargets="Build">
+    <Copy SourceFiles="plugin.json" DestinationFolder="$(TargetDir)" SkipUnchangedFiles="true"/>
+  </Target>
 </Project>

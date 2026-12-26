@@ -6,6 +6,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../vendor/PisaDeck-SDK/Plugin.Abstractions/Plugin.Abstractions.csproj" />
-    <ProjectReference Include="../plugins/CardHighlight/CardHighlight.csproj" />
+    <ProjectReference Include="../plugins/CeaselessCost/CeaselessCost.csproj" />
+    <None Include="../plugins/CeaselessCost/plugin.json" Link="CeaselessCost.json" CopyToOutputDirectory="PreserveNewest"/>
   </ItemGroup>
 </Project>

@@ -1,0 +1,9 @@
+{
+  "id":"pisa.ceaselesscost",
+  "name":"无界空宇费用",
+  "version":"1.0.0",
+  "author":"pisa",
+  "contractVersion":2,
+  "assembly":"CeaselessCost.dll",
+  "entryType":"CeaselessCost.Tracker"
+}
